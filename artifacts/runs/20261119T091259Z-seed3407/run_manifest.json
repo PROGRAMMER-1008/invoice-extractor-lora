@@ -1,0 +1,81 @@
+{
+  "run_id": "20261119T091259Z-seed3407",
+  "started_utc": "2026-11-19T09:12:59.960674+00:00",
+  "model_name": "Qwen/Qwen3.5-2B",
+  "requested_revision": "main",
+  "resolved_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "python_version": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+  "torch_version": "2.11.0+cu128",
+  "cuda_runtime_version": "12.8",
+  "cudnn_version": 91900,
+  "package_versions": {
+    "transformers": "5.17.0",
+    "trl": "0.29.1",
+    "peft": "0.21.3",
+    "unsloth": "2026.11.6",
+    "unsloth-zoo": "2026.11.6",
+    "accelerate": "1.16.0"
+  },
+  "tokenizer_name_or_path": "Qwen/Qwen3.5-2B",
+  "chat_template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "precision": "bf16",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "gpu_compute_capability": [
+    12,
+    0
+  ],
+  "gpu_memory_total_bytes": 8546484224,
+  "gpu_memory_free_before_training_bytes": 2844786688,
+  "config": {
+    "model_name": "Qwen/Qwen3.5-2B",
+    "model_revision": "main",
+    "sequence_length": 1600,
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "learning_rate": 0.0002,
+    "epochs": 3,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "logging_steps": 10,
+    "save_steps": 100,
+    "eval_steps": 100,
+    "seed": 3407,
+    "max_new_tokens": 512,
+    "temperature": 0.0
+  },
+  "train_sha256": "706997227ff9caffea31782a39bc440c8d2030bfd2ee92b801d99b5ca8692921",
+  "validation_sha256": "3f10eabf9d3281c105a976ffe5a5ab7705cdbe44ccc5a4b2c2d101657d2ebdb5",
+  "resume_from_checkpoint": null,
+  "train_count": 2000,
+  "validation_count": 200,
+  "token_length_distribution": {
+    "train": {
+      "count": 2000,
+      "p50": 1032,
+      "p90": 1374,
+      "p95": 1416,
+      "p99": 1506,
+      "max": 1561
+    },
+    "validation": {
+      "count": 200,
+      "p50": 1069,
+      "p90": 1313,
+      "p95": 1372,
+      "p99": 1419,
+      "max": 1487
+    }
+  },
+  "planned_optimizer_steps": 750,
+  "warmup_steps": 22,
+  "response_only_loss": true,
+  "output_dir": "artifacts/runs/20261119T091259Z-seed3407",
+  "finished_utc": "2026-11-19T10:03:57.203354+00:00",
+  "best_checkpoint": "artifacts/runs/20261119T091259Z-seed3407/checkpoints/checkpoint-750",
+  "best_eval_loss": 2.444080564600881e-06,
+  "adapter_dir": "artifacts/runs/20261119T091259Z-seed3407/adapter",
+  "training_log": "artifacts/runs/20261119T091259Z-seed3407/training_log.json",
+  "status": "completed"
+}

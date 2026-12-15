@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-extractor-lora"
+version = "0.1.0"
+description = "Reproducible LoRA fine-tuning and evaluation for synthetic invoice text extraction"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { file = "LICENSE" }
+authors = [{ name = "Prashant Kumar" }]
+dependencies = [
+  "pydantic>=2.10,<3",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=5,<7"]
+train = [
+  "accelerate>=1.2",
+  "datasets>=4,<6",
+  "peft>=0.14",
+  "safetensors>=0.5",
+  "torch==2.11.0+cu128",
+  "torchaudio==2.11.0+cu128",
+  "transformers>=5,<6",
+  "trl>=0.27,<1",
+  "unsloth>=2026.1",
+  "torchvision==0.26.0+cu128",
+]
+dev = ["ruff>=0.9"]
+
+[project.scripts]
+invoice-extractor = "invoice_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+

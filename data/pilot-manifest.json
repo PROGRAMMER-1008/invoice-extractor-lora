@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "0.1.0",
+  "seed_by_split": {
+    "train": 3407,
+    "validation": 7319,
+    "test_iid": 20261119,
+    "test_ood": 86173
+  },
+  "counts": {
+    "train": 2000,
+    "validation": 200,
+    "test_iid": 300,
+    "test_ood": 300
+  },
+  "train_layouts": [
+    "layout_01",
+    "layout_02",
+    "layout_03",
+    "layout_04",
+    "layout_05",
+    "layout_06",
+    "layout_07",
+    "layout_08",
+    "layout_09",
+    "layout_10",
+    "layout_11",
+    "layout_12"
+  ],
+  "ood_layouts": [
+    "layout_13",
+    "layout_14",
+    "layout_15",
+    "layout_16"
+  ],
+  "money_rounding": "ROUND_HALF_UP to 0.01 INR",
+  "synthetic_identifiers": "GSTIN-like values use SYNTH-GST prefix and are not valid real identifiers",
+  "files": {
+    "train": {
+      "path": "train.jsonl",
+      "count": 2000,
+      "sha256": "706997227ff9caffea31782a39bc440c8d2030bfd2ee92b801d99b5ca8692921",
+      "layout_ids": [
+        "layout_01",
+        "layout_02",
+        "layout_03",
+        "layout_04",
+        "layout_05",
+        "layout_06",
+        "layout_07",
+        "layout_08",
+        "layout_09",
+        "layout_10",
+        "layout_11",
+        "layout_12"
+      ]
+    },
+    "validation": {
+      "path": "validation.jsonl",
+      "count": 200,
+      "sha256": "3f10eabf9d3281c105a976ffe5a5ab7705cdbe44ccc5a4b2c2d101657d2ebdb5",
+      "layout_ids": [
+        "layout_01",
+        "layout_02",
+        "layout_03",
+        "layout_04",
+        "layout_05",
+        "layout_06",
+        "layout_07",
+        "layout_08",
+        "layout_09",
+        "layout_10",
+        "layout_11",
+        "layout_12"
+      ]
+    },
+    "test_iid": {
+      "path": "test_iid.jsonl",
+      "count": 300,
+      "sha256": "ccb36d21005774fa8a519033b7e95ae1bb6fb2645bd4916500bb820ce5b35c01",
+      "layout_ids": [
+        "layout_01",
+        "layout_02",
+        "layout_03",
+        "layout_04",
+        "layout_05",
+        "layout_06",
+        "layout_07",
+        "layout_08",
+        "layout_09",
+        "layout_10",
+        "layout_11",
+        "layout_12"
+      ]
+    },
+    "test_ood": {
+      "path": "test_ood.jsonl",
+      "count": 300,
+      "sha256": "6be159c4b3fdac28672aff0a844ac068da2ddb7c446fa376b1a5b06125febb9f",
+      "layout_ids": [
+        "layout_13",
+        "layout_14",
+        "layout_15",
+        "layout_16"
+      ]
+    }
+  }
+}

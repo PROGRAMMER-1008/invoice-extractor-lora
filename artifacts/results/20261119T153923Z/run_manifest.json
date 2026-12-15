@@ -1,0 +1,48 @@
+{
+  "run_id": "20261119T153923Z",
+  "created_utc": "2026-11-19T16:36:00.509881+00:00",
+  "model_name": "Qwen/Qwen3.5-2B",
+  "requested_model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "resolved_model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "adapter_path": "artifacts/runs/20261119T091259Z-seed3407/adapter",
+  "adapter_manifest_sha256": "3a7b953372855fc400556f062e782314c0aaaa638b126b87ead5ef8fee960001",
+  "adapter_config_sha256": "55073d33348d233ee71e0a8e463badbf58f95ac8c7bda29e2b5902322a9aa5d4",
+  "sequence_length": 4096,
+  "max_new_tokens": 1024,
+  "test_limit_per_split": 32,
+  "test_counts": {
+    "test_iid": 32,
+    "test_ood": 32
+  },
+  "test_sampling": "stratified_by_layout_seed_90210",
+  "test_data_sha256": {
+    "test_iid": "ccb36d21005774fa8a519033b7e95ae1bb6fb2645bd4916500bb820ce5b35c01",
+    "test_ood": "6be159c4b3fdac28672aff0a844ac068da2ddb7c446fa376b1a5b06125febb9f"
+  },
+  "training_data_sha256": "706997227ff9caffea31782a39bc440c8d2030bfd2ee92b801d99b5ca8692921",
+  "scenarios": [
+    "zero_shot",
+    "three_shot",
+    "lora"
+  ],
+  "runtime": {
+    "torch_version": "2.11.0+cu128",
+    "cuda_runtime_version": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "gpu_compute_capability": [
+      12,
+      0
+    ],
+    "gpu_memory_total_bytes": 8546484224,
+    "gpu_memory_free_bytes_at_load": 2888826880,
+    "precision": "torch.bfloat16"
+  },
+  "package_versions": {
+    "transformers": "5.17.0",
+    "peft": "0.21.3",
+    "unsloth": "2026.11.6"
+  },
+  "predictions_file": "predictions.jsonl",
+  "status": "completed",
+  "evaluation_scope": "layout_balanced_pilot"
+}

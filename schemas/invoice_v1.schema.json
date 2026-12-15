@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/invoice_v1.schema.json",
+  "title": "Synthetic Indian GST Invoice Extraction v1",
+  "description": "Text extraction schema. GSTIN values are deliberately fictional SYNTH-GST identifiers, not valid real GSTINs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "invoice_number", "invoice_date", "due_date", "currency", "vendor", "buyer", "line_items", "subtotal", "taxes", "total"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "invoice_number": {"type": ["string", "null"]},
+    "invoice_date": {"type": ["string", "null"], "format": "date"},
+    "due_date": {"type": ["string", "null"], "format": "date"},
+    "currency": {"const": "INR"},
+    "vendor": {"$ref": "#/$defs/party"},
+    "buyer": {"$ref": "#/$defs/party"},
+    "line_items": {"type": "array", "items": {"$ref": "#/$defs/line_item"}},
+    "subtotal": {"$ref": "#/$defs/money"},
+    "taxes": {"type": "array", "items": {"$ref": "#/$defs/tax"}},
+    "total": {"$ref": "#/$defs/money"}
+  },
+  "$defs": {
+    "money": {"type": "string", "pattern": "^-?\\d+\\.\\d{2}$"},
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "gstin"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "gstin": {"type": ["string", "null"], "pattern": "^SYNTH-GST-[0-9A-Z]{7}$"}
+      }
+    },
+    "line_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "quantity", "unit_price", "amount", "tax_rate"],
+      "properties": {
+        "description": {"type": "string", "minLength": 1},
+        "quantity": {"type": "string", "pattern": "^\\d+(?:\\.\\d{1,3})?$"},
+        "unit_price": {"$ref": "#/$defs/money"},
+        "amount": {"$ref": "#/$defs/money"},
+        "tax_rate": {"type": "string", "pattern": "^\\d{1,2}\\.\\d{2}$"}
+      }
+    },
+    "tax": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "rate", "amount"],
+      "properties": {
+        "type": {"enum": ["CGST", "SGST", "IGST"]},
+        "rate": {"type": "string", "pattern": "^\\d{1,2}\\.\\d{2}$"},
+        "amount": {"$ref": "#/$defs/money"}
+      }
+    }
+  }
+}
+
